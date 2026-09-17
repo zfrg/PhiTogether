@@ -835,9 +835,8 @@
                     <a
                         v-if="selectedSongData"
                         @click="back2song"
-                        style="margin-top: 0.75%; margin-right: 0.75%"
+                        style="margin-top: 0.75%; margin-right: 0.75%; width: 26px; height: 26px; background: url('/src/core/icons/return.svg'); background-position: center; background-size: cover;"
                     >
-                        ⬅️
                     </a>
                     <input
                         class="input textInput"
