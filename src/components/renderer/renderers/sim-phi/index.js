@@ -3,13 +3,11 @@ import shared from "@utils/js/shared.js";
 
 export const rendererInterface = new ChartRenderer({
     name: "sim-phi",
-    displayName: "Phixos",
+    displayName: "Phixos(legacy)",
     description: "Phixos version by Mishiranuu",
 
     init: () => {},
-
     loadRespack: url => shared.game.simphi.reloadRes(url),
-
     // loadChart: (url) => shared.game.simphi.reloadChart(url),
     // startGameplat: () => shared.game.simphi.startGameplat(),
 });

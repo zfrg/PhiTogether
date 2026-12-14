@@ -32,7 +32,7 @@ import { loadLineData } from "./components/LoadLineData";
 import { OperationHandler } from "./components/OperationHandler";
 
 import { mainLoop } from "./renderer/Loop";
-import { loadRes } from "@renderers/sim-phi/components/ResourcePack";
+import { loadRes } from "./components/ResourcePack";
 
 import { PlayController, PlayEvent } from "./utils/PlayController";
 
