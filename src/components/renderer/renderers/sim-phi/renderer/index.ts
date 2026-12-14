@@ -61,7 +61,7 @@ export class Renderer {
         this.ctxos = this.canvasos.getContext("2d");
         this.stage.appendChild(this.canvas);
         this.canvas.style.cssText = ";position:absolute;top:0px;left:0px;right:0px;bottom:0px;";
-        console.log("Hello, PhiTogether(extended from lchzh3473/sim-phi)!");
+        console.log("Hello, PhiTogether(extended from Mishiranuuuuu/sim-phi)!");
         this._setLowResFactor(1);
         this.resizeCanvas();
     }

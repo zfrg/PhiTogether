@@ -72,7 +72,7 @@
                     Based on
                     <a
                         target="_blank"
-                        href="https://github.com/lchzh3473/sim-phi"
+                        href="https://github.com/Mishiranuuuuu/sim-phi"
                         style="font-weight: bold; color: midnightblue"
                     >
                         sim-phi

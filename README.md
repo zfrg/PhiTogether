@@ -34,6 +34,6 @@ For multimedia resources, we reserve all rights.
 
 ## ⭐ Acknowledgments
 
-- Based on [lchzh3473/sim-phi](https://github.com/lchzh3473/sim-phi).
+- Based on [Mishiranuuuuu/sim-phi](https://github.com/Mishiranuuuuu/sim-phi).
 - All players who [support us through Afdian and other means](https://afdian.com/a/PhiTogether?tab=sponsor).
 - And you in front of the screen!
