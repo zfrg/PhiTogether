@@ -462,6 +462,12 @@ input[type="button"] {
     pointer-events: none;
 }
 
+/* 设置页必须始终可交互：即使它再次被放进某个 .disabled 容器里，
+   这里显式恢复 pointer-events，避免整页被透明层吃掉触摸 */
+#settings {
+    pointer-events: auto;
+}
+
 .fade {
     opacity: 0 !important;
     visibility: hidden;

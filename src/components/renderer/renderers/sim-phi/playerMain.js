@@ -186,7 +186,7 @@ export const simphiPlayer = {
         // msgHandler.sendError(shared.game.i18n.t("respack.unavailableNow"));  // disable custom respack for now
         shared.game.ptmain.simphiLoaded();
         $id("uploader").classList.remove("disabled");
-        $id("select").classList.remove("disabled");
+        $id("select2").classList.remove("disabled");
         simphiPlayer.emitter.dispatchEvent(new CustomEvent("change"));
         simphiPlayer.playController.ready();
     },

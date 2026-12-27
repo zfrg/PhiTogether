@@ -96,6 +96,22 @@ const router = VueRouter.createRouter({
     routes,
 });
 
+// #settings / #select2 的显隐动画定时器。
+// 必须按元素记录并在下一次显隐前清理，否则上一次导航残留的 setTimeout
+// 会在页面刚打开后又把它 display:none / 加上 .to(opacity:0)，
+// 产生一层"看不见但仍占位吃触摸"的透明层。
+const pageAnimTimers = new WeakMap();
+function clearPageAnimTimers(el) {
+    const timers = pageAnimTimers.get(el);
+    if (timers) for (const t of timers) clearTimeout(t);
+    pageAnimTimers.set(el, []);
+}
+function addPageAnimTimer(el, fn, delay) {
+    const timers = pageAnimTimers.get(el) || [];
+    timers.push(setTimeout(fn, delay));
+    pageAnimTimers.set(el, timers);
+}
+
 router.beforeEach((to, from) => {
     // $("btn-play").value === "停止" && $("btn-play").click();
     self.hook && self.hook.playController.stop();
@@ -142,14 +158,13 @@ router.beforeEach((to, from) => {
             );
     }
     if (s) {
+        clearPageAnimTimers(s);
         s.classList.remove("out");
         s.classList.remove("to");
         s.classList.add("from");
         s.classList.add("in");
         s.style.display = "block";
-        setTimeout(() => {
-            s.classList.remove("from");
-        }, 50);
+        addPageAnimTimer(s, () => s.classList.remove("from"), 50);
     }
     let s2;
     switch (from.path) {
@@ -177,16 +192,16 @@ router.beforeEach((to, from) => {
                     );
             break;
     }
-    if (s2) {
+    if (s2 && s2 !== s) {
+        clearPageAnimTimers(s2);
         s2.classList.remove("in");
         s2.classList.remove("from");
         s2.classList.add("out");
-        setTimeout(() => {
-            s2.classList.add("to");
-        }, 50);
-        setTimeout(() => {
+        const hidePage = () => {
             s2.style.display = "none";
-        }, 400);
+        };
+        addPageAnimTimer(s2, () => s2.classList.add("to"), 50);
+        addPageAnimTimer(s2, hidePage, 400);
     }
     if (to.path != "/playing") {
         stage.style.display = "none";
